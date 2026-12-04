@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A browser-based CushingQoL scoring tool.">
+  <title>CushingQoL scoring tool</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="scoring.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="page-width">
+      <p class="eyebrow">Quality-of-life questionnaire</p>
+      <h1>CushingQoL scoring tool</h1>
+      <p class="intro">Answer each item based on how you have felt during the past four weeks.</p>
+      <p class="privacy-note">Answers are scored in this browser and are not sent to or stored by this page.</p>
+    </div>
+  </header>
+
+  <main id="cushingqol-app" class="page-width">
+    <section id="questions-panel" class="panel" aria-labelledby="questions-heading">
+      <h2 id="questions-heading">Patient responses</h2>
+      <p class="section-intro">Select one response for each of the 12 items.</p>
+      <p id="progress" class="progress" aria-live="polite">0 of 12 answered</p>
+      <form id="questionnaire">
+        <div id="question-list" class="question-list"></div>
+        <p id="form-status" class="form-status" aria-live="polite"></p>
+        <button id="score-button" class="button button-primary" type="submit" disabled>Score responses</button>
+      </form>
+      <button id="edit-button" class="button button-secondary" type="button">Edit answers</button>
+    </section>
+
+    <section id="results-panel" class="panel results-panel" aria-labelledby="results-heading" hidden>
+      <div class="results-heading">
+        <div>
+          <p class="eyebrow">Your results</p>
+          <h2 id="results-heading">CushingQoL scores</h2>
+        </div>
+      </div>
+      <div id="results-content"></div>
+      <p class="clinical-note">These scores support clinical discussion and are not a diagnosis or a substitute for clinical judgment.</p>
+    </section>
+  </main>
+
+  <footer class="page-width site-footer">
+    <details>
+      <summary>About scoring and interpretation</summary>
+      <div class="details-content">
+        <p>Responses are coded from 1 (Always or Very much) to 5 (Never or Not at all). The 0–100 total score is calculated as <code>((sum of the 12 item codes) - 12) / 48 × 100</code>; higher scores indicate better overall quality of life.</p>
+        <p>The psychosocial and physical scores are expected-a-posteriori standardized scores from the study's item-response model. Green, yellow, and red ranges compare results with the study reference group; they are not diagnostic categories.</p>
+        <p>Psychosocial ranges: green above −1, yellow above −2 through −1, red at or below −2. Physical ranges: green above −0.5, yellow above −1 through −0.5, red at or below −1.</p>
+        <p>Avoid entering names or other identifying information. For clinical decisions, consider the complete clinical context.</p>
+      </div>
+    </details>
+    <p class="footer-note">CushingQoL is a 12-item, disease-specific quality-of-life questionnaire for people with Cushing's syndrome.</p>
+  </footer>
+</body>
+</html>
