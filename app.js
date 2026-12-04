@@ -27,13 +27,14 @@
 
   function renderQuestions() {
     questions.forEach((question, index) => {
-      const card = document.createElement("fieldset");
+      const card = document.createElement("div");
       card.className = "question-card";
       card.dataset.question = String(index + 1);
 
+      const fieldset = document.createElement("fieldset");
+      fieldset.className = "question-fieldset";
       const legend = document.createElement("legend");
       legend.textContent = `${index + 1}. ${question}`;
-      card.append(legend);
 
       const options = document.createElement("div");
       options.className = "options";
@@ -56,7 +57,8 @@
         options.append(label);
       });
 
-      card.append(options);
+      fieldset.append(legend, options);
+      card.append(fieldset);
       questionList.append(card);
     });
   }
