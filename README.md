@@ -6,6 +6,8 @@ This static website scores the 12-item CushingQoL questionnaire entirely in the 
 
 https://rcastaneda2.github.io/cushingqol-scoring/
 
+The [About page](./about.html) provides questionnaire background, author contacts, acknowledgments, and references.
+
 ## Run locally
 
 Open `index.html` in a browser, or start a local static server from this folder:
