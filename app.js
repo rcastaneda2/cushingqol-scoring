@@ -172,6 +172,9 @@
     const error = document.createElement("p");
     error.className = "score-se";
     error.textContent = `Standard error: ${values.standardError.toFixed(2)}`;
+    const percentile = document.createElement("p");
+    percentile.className = "score-percentile";
+    percentile.textContent = `${values.percentile.toFixed(1)}th percentile`;
     const note = document.createElement("p");
     note.className = "score-description";
     note.textContent = description(factor, values.range);
@@ -182,7 +185,7 @@
       factor === "psychosocial" ? -1 : -0.5,
       factor === "psychosocial" ? -2 : -1
     );
-    card.append(heading, range, score, error, note, chart);
+    card.append(heading, range, score, error, percentile, note, chart);
     return card;
   }
 
@@ -208,7 +211,10 @@
       renderFactor("Psychosocial Issues", "psychosocial", result.psychosocial),
       renderFactor("Physical Problems", "physical", result.physical)
     );
-    resultsContent.append(total, subscales);
+    const percentileNote = document.createElement("p");
+    percentileNote.className = "percentile-note";
+    percentileNote.textContent = "Subscale percentiles are model-based estimates from the standard-normal reference, not direct study-sample ranks. The total remains 0-100 because no validated total-score percentile reference is available.";
+    resultsContent.append(total, subscales, percentileNote);
   }
 
   form.addEventListener("submit", (event) => {

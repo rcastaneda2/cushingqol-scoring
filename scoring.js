@@ -25,6 +25,22 @@
     return expValue / (1 + expValue);
   }
 
+  function standardNormalPercentile(score) {
+    const absoluteScore = Math.abs(score);
+    const t = 1 / (1 + 0.2316419 * absoluteScore);
+    const density = Math.exp(-0.5 * absoluteScore * absoluteScore) / Math.sqrt(2 * Math.PI);
+    const tail = density * t * (
+      0.31938153 + t * (
+        -0.356563782 + t * (
+          1.781477937 + t * (
+            -1.821255978 + t * 1.330274429
+          )
+        )
+      )
+    );
+    return (score >= 0 ? 1 - tail : tail) * 100;
+  }
+
   function responseProbabilities(item, theta) {
     let previous = 0;
     const probabilities = [];
@@ -102,10 +118,12 @@
       total: Math.round(((pattern.reduce((sum, value) => sum + value, 0) - 12) / 48) * 1000) / 10,
       psychosocial: {
         ...psychosocial,
+        percentile: standardNormalPercentile(psychosocial.score),
         range: classify(psychosocial.score, -1, -2)
       },
       physical: {
         ...physical,
+        percentile: standardNormalPercentile(physical.score),
         range: classify(physical.score, -0.5, -1)
       }
     };

@@ -321,6 +321,12 @@ summary:focus-visible {
   font-size: 0.86rem;
 }
 
+.score-percentile {
+  margin: 0 0 0.55rem;
+  color: #364454;
+  font-weight: 650;
+}
+
 .score-description {
   margin-bottom: 0;
   color: #364454;
@@ -344,6 +350,12 @@ summary:focus-visible {
   margin: 1rem 0 0;
   color: #526170;
   font-size: 0.9rem;
+}
+
+.percentile-note {
+  margin: 1rem 0 0;
+  color: #526170;
+  font-size: 0.86rem;
 }
 
 #cushingqol-app.is-scored {

@@ -26,4 +26,6 @@ Do not add research response datasets, model files that contain response records
 
 The total score maps the 12 response codes to a 0–100 scale. The psychosocial and physical subscale scores use the fitted two-factor graded-response model parameters embedded in `scoring.js`; individual training responses are not included. Higher total and subscale scores indicate better quality of life.
 
+Subscale results also show model-based percentile estimates, calculated by converting each z-score against the model's standard-normal reference distribution. These are estimates, not direct ranks in the study sample. No validated percentile reference is available for the 0–100 total score, so it remains a raw scaled score.
+
 The results support clinical discussion and are not a diagnosis or a substitute for clinical judgment.
